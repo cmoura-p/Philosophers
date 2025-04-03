@@ -4,7 +4,10 @@
 #include <pthread.h>
 #include <time.h>
 
-int	primes[10] = {1, 3, 5, 7, 11, 13, 17, 19, 23, 29};
+// Threads e semaphores
+
+// Threads passando argumento (multiplo)
+/* int	primes[10] = {1, 3, 5, 7, 11, 13, 17, 19, 23, 29};
 
 void *rotina(void *arg)
 {
@@ -53,39 +56,9 @@ int	main(int argc, char **argv)
 	printf("Final dos testes - SOMA %d\n", gs);
 	return (0);
 }
+ */
 
-/* void	*rotina()
-{
-	int dice;
-	int *value;
-
-	value = malloc(sizeof(int));
-	dice = (rand() % 6) + 1;
-	printf("dentro da rotina %d\n", dice);
-	*value = dice;
-	return ((void *) value);
-
-}
-
-int	main(int argc, char **argv)
-{
-	srand(time(NULL));
-	pthread_t	var;
-	int			*result;
-	int 		i = 1;
-
-	while (i < 7)
-	{
-		if (pthread_create(&var, NULL, &rotina, NULL) != 0)
-			return (1);
-		i++;
-		if (pthread_join(var, (void **) &result) != 0)
-			return (2);
-		printf("resulado do dado lancado %d\n", *result);
-		free(result);
-	}
-	return (0);
-} */
+// Multiplos Threads e Mutex
 /* int	mails = 0;
 pthread_mutex_t	mutex;
 
@@ -128,3 +101,37 @@ int	main(int argc, char **argv)
 	return (0);
 }
  */
+
+// Threads - Simples
+/* void	*rotina()
+{
+	int dice;
+	int *value;
+
+	value = malloc(sizeof(int));
+	dice = (rand() % 6) + 1;
+	printf("dentro da rotina %d\n", dice);
+	*value = dice;
+	return ((void *) value);
+
+}
+
+int	main(int argc, char **argv)
+{
+	srand(time(NULL));
+	pthread_t	var;
+	int			*result;
+	int 		i = 1;
+
+	while (i < 7)
+	{
+		if (pthread_create(&var, NULL, &rotina, NULL) != 0)
+			return (1);
+		i++;
+		if (pthread_join(var, (void **) &result) != 0)
+			return (2);
+		printf("resulado do dado lancado %d\n", *result);
+		free(result);
+	}
+	return (0);
+} */
