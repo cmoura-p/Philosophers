@@ -3,7 +3,11 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <time.h>
+<<<<<<< HEAD
 #include <semaphore.h>
+=======
+#include <sys/time.h>
+>>>>>>> 56c3c8b7a9ae3a2c9a0143d82e56ad0989197eeb
 
 #define THREAD_NUM 18
 
@@ -145,58 +149,82 @@ int	main(int argc, char **argv)
 */
 
 // Multiplos Threads e Mutex
-/* int	mails = 0;
+// Nesse exercicio eu crio 4 threads
+// cada thread vai incrementar uma x quantidade
+// de emails conforme o limite definido
+// ao final eu imprimo o total de emails
+
+int	mails = 0;
 pthread_mutex_t	mutex;
 
-void	*rotina1()
+void	*rotina1(void *arg)
 {
+
+	int id = *(int *)arg;
 	int i = 0;
 
-	while (i < 5000000)
+	while (i < 1000000)
 	{
-		pthread_mutex_lock(&mutex);
-		i++;
+//		pthread_mutex_lock(&mutex);
 		mails++;
-		pthread_mutex_unlock(&mutex);
+//		pthread_mutex_unlock(&mutex);
+		i++;
 	}
+	printf("Thread #%d finalizou\n", id);
+	return NULL;
 }
+long long timestamp()
+{
+	struct timeval tv;
 
-int	main(int argc, char **argv)
+	gettimeofday(&tv, NULL);
+	return(tv.tv_sec * 1000LL + tv.tv_usec / 1000);
+}
+int	main(void)
 {
 	pthread_t	var[4];
 	int			i = 0;
+	int			ids[4];
+	long long	start;
+	long long	end;
 
 	pthread_mutex_init(&mutex, NULL);
+	start = timestamp();
 	while (i < 4)
 	{
-		if (pthread_create(&var[i], NULL, &rotina1, NULL) != 0)
+		ids[i] = i + 1;
+		if (pthread_create(&var[i], NULL, &rotina1, &ids[i]) != 0)
 			return (1);
-		printf("Criando a thread %d\n", i);
+		printf("Thread #%d criada\n", ids[i]);
 		i++;
 	}
 	i = 0;
 	while (i < 4)
 	{
 		if (pthread_join(var[i], NULL) != 0)
-			return (5);
-		printf("Encerrando thread %d\n", i );
+			return (2);
+		printf("Thread #%d encerrada\n", ids[i]);
 		i++;
 	}
+	end = timestamp();
 	pthread_mutex_destroy(&mutex);
-	printf("Aprendendo sobre Threads %d\n", mails);
+	printf("Numero final de emails %d\n", mails);
+	printf("Tempo utilizado %lld ms\n", end - start);
 	return (0);
 }
- */
 
 // Threads - Simples
-/* void	*rotina()
+// Rolando os dados devolve o resultado
+// encontrado no dado
+// para a funcao principal
+/* void	*roll_dice()
 {
 	int dice;
 	int *value;
 
 	value = malloc(sizeof(int));
 	dice = (rand() % 6) + 1;
-	printf("dentro da rotina %d\n", dice);
+	printf("Rolando os dados %d\n", dice);
 	*value = dice;
 	return ((void *) value);
 
@@ -205,19 +233,20 @@ int	main(int argc, char **argv)
 int	main(int argc, char **argv)
 {
 	srand(time(NULL));
-	pthread_t	var;
+	pthread_t	th;
 	int			*result;
 	int 		i = 1;
 
 	while (i < 7)
 	{
-		if (pthread_create(&var, NULL, &rotina, NULL) != 0)
+		if (pthread_create(&th, NULL, &roll_dice, NULL) != 0)
 			return (1);
-		i++;
-		if (pthread_join(var, (void **) &result) != 0)
+		if (pthread_join(th, (void **) &result) != 0)
 			return (2);
-		printf("resulado do dado lancado %d\n", *result);
+		printf("Dado lancado %d\n", *result);
 		free(result);
+		i++;
 	}
 	return (0);
-} */
+}
+ */
