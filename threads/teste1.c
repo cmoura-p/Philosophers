@@ -3,9 +3,95 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <time.h>
+#include <semaphore.h>
 
-// Threads e semaphores
+#define THREAD_NUM 18
 
+sem_t	semaforo;
+
+// Semaphores na pratica com fila de login
+void *rotina(void *arg)
+{
+	printf("User (%d) waiting in the loggin queue\n", *(int*)arg);
+	sem_wait(&semaforo);
+	printf("User (%d) logged in\n", *(int*)arg);
+	sleep(rand() % 5 + 1);
+	printf("User (%d) logged out\n", *(int*)arg);
+	sem_post(&semaforo);
+	free(arg);
+}
+
+int main(int argc, char **argv)
+{
+	pthread_t 	var[THREAD_NUM];
+	int			i;
+	int 		*a;
+
+	sem_init(&semaforo, 0, 3);
+	i = 0;
+	while (i < THREAD_NUM)
+	{
+ 		a = malloc(sizeof(int));
+		*a = i;
+		if (pthread_create(&var[i], NULL, &rotina, a) != 0)
+		{
+			perror("Failed to create thread");
+		}
+		i++;
+	}
+	i = 0;
+	while (i < THREAD_NUM)
+	{
+ 		if (pthread_join(var[i], NULL) != 0)
+		{
+			perror("Failed to join thread");
+		}
+		i++;
+	}
+	sem_destroy(&semaforo);
+	return (0);
+}
+/* // Threads e semaphores
+void *rotina(void *arg)
+{
+	sem_wait(&semaforo);
+	sleep(1);
+ 	printf("Hello from thread number %d\n", *(int*)arg);
+	free(arg);
+	sem_post(&semaforo);
+}
+
+int main(int argc, char **argv)
+{
+	pthread_t 	var[THREAD_NUM];
+	int			i;
+	int 		*a;
+
+	sem_init(&semaforo, 0, 3);
+	i = 0;
+	while (i < THREAD_NUM)
+	{
+ 		a = malloc(sizeof(int));
+		*a = i;
+		if (pthread_create(&var[i], NULL, &rotina, a) != 0)
+		{
+			perror("Failed to create thread");
+		}
+		i++;
+	}
+	i = 0;
+	while (i < THREAD_NUM)
+	{
+ 		if (pthread_join(var[i], NULL) != 0)
+		{
+			perror("Failed to join thread");
+		}
+		i++;
+	}
+	sem_destroy(&semaforo);
+	return (0);
+}
+ */
 // Threads passando argumento (multiplo)
 /* int	primes[10] = {1, 3, 5, 7, 11, 13, 17, 19, 23, 29};
 
@@ -56,7 +142,7 @@ int	main(int argc, char **argv)
 	printf("Final dos testes - SOMA %d\n", gs);
 	return (0);
 }
- */
+*/
 
 // Multiplos Threads e Mutex
 /* int	mails = 0;
