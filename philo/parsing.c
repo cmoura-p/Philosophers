@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:02:39 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/04 09:17:38 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/05 21:14:45 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static const char	*check_input(const char *str)
 	else if (*str == '-')
 		error_exit("Wrong negative number\nTry again");
 	if (*str < 48 || *str > 57)
-		error_exit("Not a digit\n");
+		error_exit("Missing a digit\nOnly numbers are allowed");
 	number = str;
 	while (ft_isdigit(*str++))
 		len++;
@@ -63,19 +63,19 @@ static long	ft_atol(const char *str)
 	return (num);
 }
 
-void	parsing_input(t_table **table, char **av)
+void	parsing_input(t_table *table, char **av)
 {
-	(*table)->num_philo = ft_atol(av[1]);
-	(*table)->time_to_die = ft_atol(av[2]) * 1000L;
-	(*table)->time_to_eat = ft_atol(av[3]) * 1000L;
-	(*table)->time_to_sleep = ft_atol(av[4]) * 1000L;
+	table->num_philo = ft_atol(av[1]);
+	table->time_to_die = ft_atol(av[2]) * 1000L;
+	table->time_to_eat = ft_atol(av[3]) * 1000L;
+	table->time_to_sleep = ft_atol(av[4]) * 1000L;
 	if (av[5])
-		(*table)->num_meals = ft_atol(av[5]);
+		table->num_meals = ft_atol(av[5]);
 	else
-		(*table)->num_meals = -1;
-	if ((*table)->time_to_die < 60000L
-		|| (*table)->time_to_eat < 60000L
-		|| (*table)->time_to_sleep < 60000L)
+		table->num_meals = -1;
+	if (table->time_to_die < 60000L
+		|| table->time_to_eat < 60000L
+		|| table->time_to_sleep < 60000L)
 		error_exit("Timestamps must be longer than 60ms\nTry again");
 	return ;
 }

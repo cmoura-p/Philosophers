@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:29:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/03 20:05:33 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/05 21:50:35 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static void	philo_init(t_table *table)
 	t_philo	*philo;
 
 	i = 0;
-//	inicializar o start
+	//	inicializar o start
 	while (i < table->num_philo)
 	{
 		philo = table->philos + i;
@@ -68,10 +68,10 @@ void	data_init(t_table *table)
 {
 	table->end = false;
 	table->ready = false;
-	table->philos = malloc_control(sizeof(t_philo) * table->num_philo);
-	table->forks = malloc_control(sizeof(pthread_mutex_t) * table->num_philo);
 	// depois de mallocado vamos inicializar cada garfo
+	table->forks = malloc_control(sizeof(pthread_mutex_t) * table->num_philo);
 	mutex_init(table);
 	// depois de mallocado vamos inicializar cada filosofo
+	table->philos = malloc_control(sizeof(t_philo) * table->num_philo);
 	philo_init(table);
 }

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/03 22:20:28 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/05 21:13:00 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ typedef struct s_philo
 	pthread_mutex_t	*first_fork;
 	pthread_mutex_t	*second_fork;
 	pthread_t		thread_id;
-	t_table	*table;
+	t_table			*table;
 }					t_philo;
 
 struct s_table
@@ -68,7 +68,7 @@ long		get_time_ms(void);
 void		check_pthread(int status);
 
 //main.c
-void		parsing_input(t_table **table, char **av);
+void		parsing_input(t_table *table, char **av);
 
 void		data_init(t_table *table);
 void		threads_init(t_table *table);

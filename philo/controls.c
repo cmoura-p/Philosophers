@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/03 19:39:16 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/03 19:39:40 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/05 21:46:04 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,10 @@ void	mutex_control(pthread_mutex_t *mutex, t_action action)
 	else if (action == DESTROY)
 		check_pthread(pthread_mutex_destroy(mutex));
 	else
+	{
+		// aqui preciso de free pois ja aloquei table->forks
 		error_exit("Wrong MUTEX action");
+	}
 }
 
 /*
