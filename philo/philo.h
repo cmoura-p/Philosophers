@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/05 21:13:00 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/11 18:03:36 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,11 +66,13 @@ struct s_table
 void		error_exit(const char *error);
 long		get_time_ms(void);
 void		check_pthread(int status);
+bool		negative(char c);
+bool		isnum(char c);
 
 //main.c
-void		parsing_input(t_table *table, char **av);
+bool		parsing_input(t_table *table, char **av);
 
-void		data_init(t_table *table);
+bool		data_init(t_table *table);
 void		threads_init(t_table *table);
 
 void		dinner_starts(t_table *table);

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:02:39 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/05 21:14:45 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/11 18:41:17 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,21 @@ static const char	*check_input(const char *str)
 		str++;
 	if (*str == '+')
 		str++;
-	else if (*str == '-')
-		error_exit("Wrong negative number\nTry again");
-	if (*str < 48 || *str > 57)
-		error_exit("Missing a digit\nOnly numbers are allowed");
-	number = str;
-	while (ft_isdigit(*str++))
+	if (negative(*str))
+		return (NULL);
+	if (isnum(*str))
+	{
+		number = str;
+		while (ft_isdigit(*str++))
 		len++;
-	if (len > 10)
-		error_exit("Input number is bigger than INT_MAX");
+		if (len > 10)
+		{
+			printf("Input number is bigger than INT_MAX");
+			number = NULL;
+		}
+	}
+	else
+		number = NULL;
 	return (number);
 }
 static long	ft_atol(const char *str)
@@ -56,14 +62,19 @@ static long	ft_atol(const char *str)
 
 	num = 0;
 	str = check_input(str);
+	if (!str)
+		return (-2);
 	while (ft_isdigit(*str))
 		num = (num * 10) + (*str++ - 48);
 	if (num > INT_MAX)
-		error_exit("Input number is bigger than INT_MAX");
+	{
+		printf("Input number is bigger than INT_MAX\n");
+		num = -2;
+	}
 	return (num);
 }
 
-void	parsing_input(t_table *table, char **av)
+bool	parsing_input(t_table *table, char **av)
 {
 	table->num_philo = ft_atol(av[1]);
 	table->time_to_die = ft_atol(av[2]) * 1000L;
@@ -73,9 +84,16 @@ void	parsing_input(t_table *table, char **av)
 		table->num_meals = ft_atol(av[5]);
 	else
 		table->num_meals = -1;
+	if (table->num_philo < 0 || table->time_to_die < 0 || \
+		table->time_to_eat < 0 || table->time_to_sleep < 0 || \
+		table->num_meals == -2)
+		return (false);
 	if (table->time_to_die < 60000L
 		|| table->time_to_eat < 60000L
 		|| table->time_to_sleep < 60000L)
-		error_exit("Timestamps must be longer than 60ms\nTry again");
-	return ;
+	{
+		printf("WARNING!! Timestamps shorter than 60ms\n");
+		printf("Unexpected behavior can happen\n");
+	}
+	return (true);
 }
