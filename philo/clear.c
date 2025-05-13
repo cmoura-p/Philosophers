@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:31:58 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/13 01:06:41 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/13 10:57:39 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,15 @@ void	free_to_exit(t_table *table)
 
 void	clean_exit(t_table *table)
 {
+	int	i;
+
+	i = 0;
+	while (i < table->num_philo)
+	{
+		pthread_mutex_destroy(&table->forks[i]);
+		i++;
+	}
+	pthread_mutex_destroy(&table->write);
+	pthread_mutex_destroy(&table->monitor);
 	free_to_exit(table);
 }

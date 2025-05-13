@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:03:28 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/13 00:43:37 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/14 00:29:01 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,31 @@ bool	negative(char c)
 		return (true);
 	}
 	return (false);
+}
+
+int	ft_strcmp(char *s1, char *s2)
+{
+	int	i;
+
+	i = 0;
+	while (s1[i] || s2[i])
+	{
+		if (s1[i] > s2[i])
+			return (1);
+		else if (s1[i] < s2[i])
+			return (-1);
+		i++;
+	}
+	return (0);
+}
+
+int	ft_sleep(long time)
+{
+	long	start;
+
+	start = get_time_ms();
+	while ((get_time_ms() - start) < time)
+		usleep(1000);
+	return (0);
 }
 
