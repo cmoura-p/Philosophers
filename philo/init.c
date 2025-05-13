@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:29:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/11 18:51:34 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/13 01:28:04 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,42 +48,35 @@ static void	philo_init(t_table *table)
 		i++;
 	}
 }
-/*
-static void	mutex_init(t_table *table)
+
+static int	mutex_init(t_table *table)
 {
 	int	i;
 
 	i = 0;
 	while(i < table->num_philo)
 	{
-		mutex_control(&table->forks[i], INIT);
+		return (mutex_control(&table->forks[i], INIT));
 		i++;
 	}
-	mutex_control(&table->write, INIT);
-	mutex_control(&table->monitor, INIT);
-
+	return (mutex_control(&table->write, INIT));
+	return (mutex_control(&table->monitor, INIT));
 }
- */
-bool	data_init(t_table *table)
+
+int	data_init(t_table *table)
 {
 	table->end = false;
 	table->ready = false;
 	// depois de mallocado vamos inicializar cada garfo
 	table->forks = malloc(sizeof(pthread_mutex_t) * table->num_philo);
 	if (!table->forks)
-	{
-		printf("Malloc error on table->forks\n");
-		return (false);
-	}
+		return (print_error("Malloc error on table->forks\n", NULL));
 	// depois de mallocado vamos inicializar cada filosofo
 	table->philos = malloc(sizeof(t_philo) * table->num_philo);
 	if (!table->philos)
-	{
-		printf("Malloc error on table->philos\n");
-		free(table->forks);
-		return (false);
-	}
-//	mutex_init(table);
+		return (print_error("Malloc error on table->philos\n", table));
+	if (mutex_init(table) == 0)
+		return (0);
 	philo_init(table);
-	return (true);
+	return (1);
 }
