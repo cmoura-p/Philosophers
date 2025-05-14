@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:10:53 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/13 17:07:18 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/14 15:36:04 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,11 @@ int	main(int argc, char **argv)
 	{
 		if (!parsing_input(&table, argv))
 			return (0);
-		printf("Passou no parsing!!!\n");
 		if (table.num_philo == 1)
 			return (only_one(&table));
 		if (data_init(&table))
 		{
-			printf("Passou no data_init!!!\n");
-			dinner_starts(&table);		//		3) iniciar o jantar - threads e mutex e etc
+			dinner_starts(&table);
 			clean_exit(&table);
 		}
 	}

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/14 00:29:38 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/14 18:58:13 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,6 @@
 # include <stdbool.h>
 # include <limits.h>
 
-/* EMOJIS */
-# define EMOJI_ERROR "❌"
-# define EMOJI_CHECK "✅😋"
-# define EMOJI_WARNING "⚠️"
-# define EMOJI_MEAL " 🍝"
-# define EMOJI_FORK " 🍴"
-# define EMOJI_SLEEP " 😴"
-# define EMOJI_THINK " 🧐"
-# define EMOJI_DEAD "🪦💀"
-
 /* COLORS */
 # define RESET "\033[0m"
 # define RED "\033[0;31m"
@@ -39,27 +29,25 @@
 # define BLUE "\033[0;34m"
 # define PURPLE "\033[0;35m"
 # define CYAN "\033[0;36m"
+# define WHITE "\033[0;37m"
+
+/* EMOJIS */
+# define EMOJI_FOOD  "🍝"
+# define EMOJI_SLEEP "💤"
+# define EMOJI_THINK "💭"
+# define EMOJI_FORK  "🍴"
+# define EMOJI_DEAD  "💀"
 
 /* PHILOSOPHERS MESSANGES */
-# define PHILO_EAT "is eating"
-# define PHILO_SLEEP "is sleeping"
-# define PHILO_THINK "is thinking"
-# define PHILO_FFORK "has taken the first fork"
-# define PHILO_SFORK "has taken the second fork"
-# define PHILO_DIED "died\n"
-# define PHILO_DONE "\nDinner is over"
-/*
-# define PHILO_EAT "is eating"EMOJI_FOOD
-# define PHILO_SLEEP "is sleeping"EMOJI_SLEEP
-# define PHILO_THINK "is thinking"EMOJI_THINK
-# define PHILO_FFORK "has taken the first fork"EMOJI_FORK
-# define PHILO_SFORK "has taken the second fork"EMOJI_FORK
-# define PHILO_DIED "died\n"EMOJI_DEAD
-# define PHILO_DONE RESET YELLOW "\nDinner is over"EMOJI_CHECK
-*/
+# define PHILO_EAT   "is eating " EMOJI_FOOD
+# define PHILO_SLEEP "is sleeping " EMOJI_SLEEP
+# define PHILO_THINK "is thinking " EMOJI_THINK
+# define PHILO_FFORK "has taken the first fork " EMOJI_FORK
+# define PHILO_SFORK "has taken the second fork " EMOJI_FORK
+# define PHILO_DIED  "died\n" EMOJI_DEAD
+
 /* STRUCTS */
 
-typedef struct s_table	t_table;
 
 typedef enum e_action
 {
@@ -71,42 +59,41 @@ typedef enum e_action
 	DESTROY,
 	DETACH
 }			t_action;
+typedef struct s_table	t_table;
 
 typedef struct s_philo
 {
-	int				id;					//
-	int				num_meals;			//
-	long			last_meal;	// CALCULAR A HORA DE MORRER
-	bool			satisf;		// STATUS
-	pthread_mutex_t	*first_fork;		//
-	pthread_mutex_t	*second_fork;		//
+	int				id;
+	int				num_meals;
+	long			last_meal;
+	bool			satisf;
+	pthread_mutex_t	*first_fork;
+	pthread_mutex_t	*second_fork;
 	pthread_mutex_t	monitor;
-	pthread_t		thread_id;			//
-	t_table			*table;				//
+	pthread_mutex_t	meal_mutex;
+	pthread_t		thread_id;
+	t_table			*table;
 }					t_philo;
-// O DA JULIA TEM INT EATING E PTHREAD_MUTEX_T LOCK
-// O DA DANI NAO TEM STATUS, O RESTO EH IGUAL AO MEU
 
 struct s_table
 {
-	int				num_philo;		//JD
-	long			time_to_die;	//JD
-	long			time_to_eat;	//JD
-	long			time_to_sleep;	//JD
-	int				num_max_meals;	//JD
-	long			start;			//JD
-	bool			end;			//J
+	int				num_philo;
+	long			time_to_die;
+	long			time_to_eat;
+	long			time_to_sleep;
+	int				num_max_meals;
+	long			start;
+	bool			done;
 	bool			dead;
-	pthread_mutex_t	write;			//JD
-	pthread_mutex_t	monitor;	//D TALVEZ SEJA O LOCK
-	pthread_mutex_t	*forks;			//JD
-	t_philo			*philos;		//JD
+	int				write_init;
+	int				monitor_init;
+	int				forks_init;
+	int				num_thread_c;
+	pthread_mutex_t	write;
+	pthread_mutex_t	monitor;
+	pthread_mutex_t	*forks;
+	t_philo			*philos;
 };
-// JULIA MANTEM O PTHREAD_MUTEX_T LOCK MAS NAO TEM MONITOR
-// TAMBEM TEM UM PTHREAD_T *TID E UM INTE DEAD
-// DANI TEM IS_DEAD E IS_SATISFIED
-// DANI NAO TEM UM PTHREAD_T *TID
-// NENHUMA DAS DUAS TEM READY
 
 // utils.c
 long	get_time_ms(void);
@@ -125,12 +112,20 @@ int		parsing_input(t_table *table, char **av);
 int		data_init(t_table *table);
 int		threads_init(t_table *table);
 
+// dinner.c
 void	dinner_starts(t_table *table);
+int		dinner_over(t_table *table);
 void	*philo_rotine(void *data);
+void	threads_join(t_table *table);
 
 // rotine.c
 void	grab_forks(t_philo *philo);
 void	sleeping(t_philo *philo);
+void	thinking(t_philo *philo);
+void	eating(t_philo *philo);
+
+// monitor.c
+void 	*monitoring(void *data);
 
 // print_utils.c
 int		print_error(const char *message, t_table *table);
