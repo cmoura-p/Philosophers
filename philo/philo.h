@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/14 18:58:13 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 12:27:19 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,24 +31,15 @@
 # define CYAN "\033[0;36m"
 # define WHITE "\033[0;37m"
 
-/* EMOJIS */
-# define EMOJI_FOOD  "🍝"
-# define EMOJI_SLEEP "💤"
-# define EMOJI_THINK "💭"
-# define EMOJI_FORK  "🍴"
-# define EMOJI_DEAD  "💀"
-
 /* PHILOSOPHERS MESSANGES */
-# define PHILO_EAT   "is eating " EMOJI_FOOD
-# define PHILO_SLEEP "is sleeping " EMOJI_SLEEP
-# define PHILO_THINK "is thinking " EMOJI_THINK
-# define PHILO_FFORK "has taken the first fork " EMOJI_FORK
-# define PHILO_SFORK "has taken the second fork " EMOJI_FORK
-# define PHILO_DIED  "died\n" EMOJI_DEAD
+# define PHILO_EAT   "is eating 🍝"
+# define PHILO_SLEEP "is sleeping 💤"
+# define PHILO_THINK "is thinking 💭"
+# define PHILO_FFORK "has taken the first fork 🍴"
+# define PHILO_SFORK "has taken the second fork 🍴"
+# define PHILO_DIED  "died 💀\n"
 
 /* STRUCTS */
-
-
 typedef enum e_action
 {
 	LOCK,
@@ -89,9 +80,10 @@ struct s_table
 	int				monitor_init;
 	int				forks_init;
 	int				num_thread_c;
-	pthread_mutex_t	write;
+	pthread_mutex_t	writemtx;
 	pthread_mutex_t	monitor;
 	pthread_mutex_t	*forks;
+	pthread_t		monitoring;
 	t_philo			*philos;
 };
 
@@ -100,7 +92,7 @@ long	get_time_ms(void);
 bool	negative(char c);
 bool	isnum(char c);
 int		ft_strcmp(char *s1, char *s2);
-int		ft_sleep(long time);
+void	ft_usleep(long time);
 
 //clear.c
 void	free_to_exit(t_table *table);
@@ -113,19 +105,22 @@ int		data_init(t_table *table);
 int		threads_init(t_table *table);
 
 // dinner.c
-void	dinner_starts(t_table *table);
+int		dinner_starts(t_table *table);
+void	dinner_ends(t_table *table);
 int		dinner_over(t_table *table);
-void	*philo_rotine(void *data);
+void	*philo_routine(void *data);
 void	threads_join(t_table *table);
 
-// rotine.c
+// routine.c
 void	grab_forks(t_philo *philo);
 void	sleeping(t_philo *philo);
 void	thinking(t_philo *philo);
 void	eating(t_philo *philo);
 
 // monitor.c
-void 	*monitoring(void *data);
+void	*monitoring(void *data);
+void	satisfaction(t_philo *philo);
+void	starvation(t_philo *philo);
 
 // print_utils.c
 int		print_error(const char *message, t_table *table);

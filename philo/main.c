@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:10:53 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/14 15:36:04 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/16 23:10:54 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ int	main(int argc, char **argv)
 			return (only_one(&table));
 		if (data_init(&table))
 		{
-			dinner_starts(&table);
-			clean_exit(&table);
+			if (dinner_starts(&table))
+				dinner_ends(&table);
 		}
 	}
 	return (0);

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:29:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/14 21:46:21 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 12:18:36 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,12 @@ static void	philo_init(t_table *table)
 		philo->last_meal = table->start;
 		philo->first_fork = &table->forks[i];
 		philo->second_fork = &table->forks[(i + 1) % table->num_philo];
-		i++;
+/* 		if (philo->id % 2 == 0)
+		{
+			philo->second_fork = &table->forks[i];
+			philo->first_fork = &table->forks[(i + 1) % table->num_philo];
+		}
+ */		i++;
 	}
 }
 
@@ -45,7 +50,7 @@ static int	mutex_init(t_table *table)
 			return (print_error("Couldn't INIT mutex", table));
 		i++;
 	}
-	if (pthread_mutex_init(&table->write, NULL) != 0)
+	if (pthread_mutex_init(&table->writemtx, NULL) != 0)
 		return (print_error("Couldn't INIT mutex", table));
 	table->write_init = 1;
 	if (pthread_mutex_init(&table->monitor, NULL) != 0)
@@ -79,14 +84,14 @@ int	threads_init(t_table *table)
 	int	i;
 
 	i = 0;
+	table->start = get_time_ms();
 	while (i < table->num_philo)
 	{
 		table->num_thread_c = i;
-		if (pthread_create(&table->philos[i].thread_id, NULL, &philo_rotine, \
+		if (pthread_create(&table->philos[i].thread_id, NULL, philo_routine, \
 			&table->philos[i]) != 0)
 			return (print_error("Couldn't CREATE thread", table));
 		i++;
 	}
 	return (1);
 }
-

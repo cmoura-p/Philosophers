@@ -6,37 +6,30 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:28:12 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/14 21:46:53 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 12:00:02 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	dinner_starts(t_table *table)
+int	dinner_starts(t_table *table)
 {
-	if (table->num_max_meals == 0)
-		return ;
 	threads_init(table);
-	table->start = get_time_ms();
-	table->dead = false;
-	table->done = false;
+	if (pthread_create(&table->monitoring, NULL, monitoring, \
+		(void *)table) != 0)
+		return (print_error("Couldn't CREATE thread", table));
 	threads_join(table);
+	return (1);
 }
 
 int	dinner_over(t_table *table)
 {
-	pthread_mutex_lock(&table->monitor);
 	if (table->dead || table->done)
-	{
-		pthread_mutex_unlock(&table->monitor);
 		return (1);
-	}
-	pthread_mutex_unlock(&table->monitor);
 	return (0);
 }
 
-
-void	*philo_rotine(void *data)
+void	*philo_routine(void *data)
 {
 	t_philo	*philos;
 
@@ -64,5 +57,5 @@ void	threads_join(t_table *table)
 		pthread_join(table->philos[i].thread_id, NULL);
 		i++;
 	}
+	pthread_join(table->monitoring, NULL);
 }
-
