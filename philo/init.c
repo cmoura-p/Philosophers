@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:29:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 12:18:36 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 17:16:18 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,12 @@ static void	philo_init(t_table *table)
 		philo->last_meal = table->start;
 		philo->first_fork = &table->forks[i];
 		philo->second_fork = &table->forks[(i + 1) % table->num_philo];
-/* 		if (philo->id % 2 == 0)
+ 		if (philo->id % 2 == 0)
 		{
 			philo->second_fork = &table->forks[i];
 			philo->first_fork = &table->forks[(i + 1) % table->num_philo];
 		}
- */		i++;
+		i++;
 	}
 }
 

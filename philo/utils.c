@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:03:28 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 12:30:34 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 20:08:30 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ long	get_time_ms(void)
 	struct timeval	tv;
 
 	gettimeofday(&tv, NULL);
-	return ((tv.tv_sec * 1000L) + (tv.tv_usec / 1000L));
+	return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
 }
 
 bool	isnum(char c)
@@ -56,11 +56,12 @@ int	ft_strcmp(char *s1, char *s2)
 	return (0);
 }
 
-void	ft_usleep(long time)
+void	ft_usleep(int time, t_table *table)
 {
-	long	start;
+	long long start;
 
+	(void)table;
 	start = get_time_ms();
-	while ((get_time_ms() - start) < time)
-		usleep(1000);
+	while(get_time_ms() - start < time)
+		usleep(50);
 }

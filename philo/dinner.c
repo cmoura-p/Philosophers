@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:28:12 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 12:00:02 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 21:06:40 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,13 @@ int	dinner_starts(t_table *table)
 
 int	dinner_over(t_table *table)
 {
+	pthread_mutex_lock(&table->monitor);
 	if (table->dead || table->done)
+	{
+		pthread_mutex_unlock(&table->monitor);
 		return (1);
+	}
+	pthread_mutex_unlock(&table->monitor);
 	return (0);
 }
 
@@ -34,11 +39,10 @@ void	*philo_routine(void *data)
 	t_philo	*philos;
 
 	philos = (t_philo *)data;
-	if (philos->id % 2 == 0)
+	if (philos->id % 2 != 0)
 		usleep(1000);
 	while (!dinner_over(philos->table))
 	{
-		grab_forks(philos);
 		eating(philos);
 		sleeping(philos);
 		thinking(philos);

@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 12:27:19 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/17 18:42:52 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ typedef struct s_philo
 	bool			satisf;
 	pthread_mutex_t	*first_fork;
 	pthread_mutex_t	*second_fork;
-	pthread_mutex_t	monitor;
+//	pthread_mutex_t	monitor;
 	pthread_mutex_t	meal_mutex;
 	pthread_t		thread_id;
 	t_table			*table;
@@ -92,7 +92,8 @@ long	get_time_ms(void);
 bool	negative(char c);
 bool	isnum(char c);
 int		ft_strcmp(char *s1, char *s2);
-void	ft_usleep(long time);
+void	ft_usleep(int time, t_table *table);
+
 
 //clear.c
 void	free_to_exit(t_table *table);
