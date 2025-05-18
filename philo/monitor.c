@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 12:33:54 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 18:14:58 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 09:58:49 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,6 @@ void	*monitoring(void *data)
 
 void	satisfaction(t_philo *philo)
 {
-	int		i;
-
-	i = 0;
 	if (philo->table->num_max_meals == -1)
 		return ;
 	pthread_mutex_lock(&philo->meal_mutex);
@@ -59,8 +56,8 @@ void	starvation(t_philo *philo)
 {
 	long	now;
 
-	now = get_time_ms();
 	pthread_mutex_lock(&philo->meal_mutex);
+	now = get_time_ms();
 	if (now - philo->last_meal >= philo->table->time_to_die)
 	{
 		pthread_mutex_lock(&philo->table->monitor);
