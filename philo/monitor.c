@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 12:33:54 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 11:54:47 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 14:48:36 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ void	*monitoring(void *data)
 		while (i < table->num_philo)
 		{
 			if (starvation(&table->philos[i]))
-				break;
+				break ;
 			if (satisfaction(&table->philos[i]))
-				break;
+				break ;
 			i++;
 		}
 		usleep(300);

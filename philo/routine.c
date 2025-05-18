@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 19:46:59 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 10:40:02 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 14:49:31 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,3 @@ void	thinking(t_philo *philo)
 	if (!dinner_over(philo->table))
 		print_log(PHILO_THINK, philo, GREEN);
 }
-

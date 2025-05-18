@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 11:53:48 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 14:49:02 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,6 @@ bool	negative(char c);
 bool	isnum(char c);
 int		ft_strcmp(char *s1, char *s2);
 void	ft_usleep(int time, t_table *table);
-
 
 //clear.c
 void	free_to_exit(t_table *table);

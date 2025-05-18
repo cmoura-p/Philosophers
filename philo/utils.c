@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:03:28 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 09:46:27 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 14:50:29 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,10 +58,9 @@ int	ft_strcmp(char *s1, char *s2)
 
 void	ft_usleep(int time, t_table *table)
 {
-	long long start;
+	long long	start;
 
-	//(void)table;
 	start = get_time_ms();
-	while((get_time_ms() - start < time) && !dinner_over(table))
+	while ((get_time_ms() - start < time) && !dinner_over(table))
 		usleep(50);
 }
