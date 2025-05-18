@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 14:49:02 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 15:56:31 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,6 +122,7 @@ bool	allsatisfied(t_table *table);
 
 // print_utils.c
 int		print_error(const char *message, t_table *table);
-void	print_log(char *status, t_philo *philo, char *color);
+void	print_log(char *status, t_philo *philo);
+//void	print_log(char *status, t_philo *philo, char *color);
 
 #endif

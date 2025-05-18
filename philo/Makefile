@@ -1,5 +1,6 @@
 NAME = philo
-CC = cc -g
+CC = cc -g -fsanitize=thread
+# CC = cc -g
 CFLAGS = -Wall -Wextra -Werror -pthread
 
 OBJ_DIR = obj
@@ -40,4 +41,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
-.SILENT:

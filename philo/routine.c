@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 19:46:59 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 14:49:31 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 15:58:04 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,14 @@ void	grab_forks(t_philo *philo)
 	if (!dinner_over(philo->table))
 	{
 		pthread_mutex_lock(philo->first_fork);
-		print_log(PHILO_FFORK, philo, PURPLE);
+		print_log(PHILO_FFORK, philo);
 		if (dinner_over(philo->table))
 		{
 			pthread_mutex_unlock(philo->first_fork);
 			return ;
 		}
 		pthread_mutex_lock(philo->second_fork);
-		print_log(PHILO_SFORK, philo, PURPLE);
+		print_log(PHILO_SFORK, philo);
 		if (dinner_over(philo->table))
 		{
 			pthread_mutex_unlock(philo->first_fork);
@@ -41,7 +41,7 @@ void	eating(t_philo *philo)
 		pthread_mutex_lock(&philo->table->monitor);
 		philo->last_meal = get_time_ms();
 		pthread_mutex_unlock(&philo->table->monitor);
-		print_log(PHILO_EAT, philo, YELLOW);
+		print_log(PHILO_EAT, philo);
 		ft_usleep(philo->table->time_to_eat, philo->table);
 		pthread_mutex_lock(&philo->table->monitor);
 		philo->num_meals++;
@@ -55,7 +55,7 @@ void	sleeping(t_philo *philo)
 {
 	if (!dinner_over(philo->table))
 	{
-		print_log(PHILO_SLEEP, philo, BLUE);
+		print_log(PHILO_SLEEP, philo);
 		ft_usleep(philo->table->time_to_sleep, philo->table);
 	}
 }
@@ -63,5 +63,5 @@ void	sleeping(t_philo *philo)
 void	thinking(t_philo *philo)
 {
 	if (!dinner_over(philo->table))
-		print_log(PHILO_THINK, philo, GREEN);
+		print_log(PHILO_THINK, philo);
 }

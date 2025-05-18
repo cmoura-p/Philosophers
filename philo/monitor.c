@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 12:33:54 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 14:48:36 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 15:57:11 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ bool	starvation(t_philo *philo)
 	if (now - philo->last_meal > philo->table->time_to_die)
 	{
 		philo->table->dead = true;
-		print_log(PHILO_DIED, philo, RED);
+		print_log(PHILO_DIED, philo);
 		pthread_mutex_unlock(&philo->table->monitor);
 		return (true);
 	}

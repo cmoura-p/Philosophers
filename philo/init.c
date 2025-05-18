@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:29:19 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/18 14:47:56 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 16:20:01 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,10 +29,10 @@ static void	philo_init(t_table *table)
 		philo->last_meal = table->start;
 		philo->first_fork = &table->forks[i];
 		philo->second_fork = &table->forks[(i + 1) % table->num_philo];
-		if (philo->id % 2 != 0)
+		if (philo->id % 2 == 0)
 		{
-			philo->second_fork = &table->forks[i];
 			philo->first_fork = &table->forks[(i + 1) % table->num_philo];
+			philo->second_fork = &table->forks[i];
 		}
 		i++;
 	}
@@ -66,7 +66,7 @@ int	data_init(t_table *table)
 	table->forks_init = 0;
 	table->monitor_init = 0;
 	table->write_init = 0;
-	table->num_thread_c = 0;
+	table->num_thread_c = -1;
 	table->forks = malloc(sizeof(pthread_mutex_t) * table->num_philo);
 	if (!table->forks)
 		return (print_error("Malloc error on table->forks\n", NULL));
