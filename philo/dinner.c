@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 22:28:12 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 21:06:40 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 10:43:11 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,11 @@
 int	dinner_starts(t_table *table)
 {
 	threads_init(table);
-	if (pthread_create(&table->monitoring, NULL, monitoring, \
+	monitoring(table);
+/* 	if (pthread_create(&table->monitoring, NULL, monitoring, \
 		(void *)table) != 0)
 		return (print_error("Couldn't CREATE thread", table));
-	threads_join(table);
+ */	threads_join(table);
 	return (1);
 }
 
@@ -61,5 +62,5 @@ void	threads_join(t_table *table)
 		pthread_join(table->philos[i].thread_id, NULL);
 		i++;
 	}
-	pthread_join(table->monitoring, NULL);
+//	pthread_join(table->monitoring, NULL);
 }

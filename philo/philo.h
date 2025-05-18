@@ -6,7 +6,7 @@
 /*   By: cmoura-p <cmoura-p@students.42porto.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/30 19:07:07 by cmoura-p          #+#    #+#             */
-/*   Updated: 2025/05/17 18:42:52 by cmoura-p         ###   ########.fr       */
+/*   Updated: 2025/05/18 11:53:48 by cmoura-p         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,6 @@ typedef struct s_philo
 	bool			satisf;
 	pthread_mutex_t	*first_fork;
 	pthread_mutex_t	*second_fork;
-//	pthread_mutex_t	monitor;
-	pthread_mutex_t	meal_mutex;
 	pthread_t		thread_id;
 	t_table			*table;
 }					t_philo;
@@ -83,7 +81,6 @@ struct s_table
 	pthread_mutex_t	writemtx;
 	pthread_mutex_t	monitor;
 	pthread_mutex_t	*forks;
-	pthread_t		monitoring;
 	t_philo			*philos;
 };
 
@@ -120,8 +117,9 @@ void	eating(t_philo *philo);
 
 // monitor.c
 void	*monitoring(void *data);
-void	satisfaction(t_philo *philo);
-void	starvation(t_philo *philo);
+bool	satisfaction(t_philo *philo);
+bool	starvation(t_philo *philo);
+bool	allsatisfied(t_table *table);
 
 // print_utils.c
 int		print_error(const char *message, t_table *table);
