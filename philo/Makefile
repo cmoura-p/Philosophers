@@ -1,6 +1,6 @@
 NAME = philo
-CC = cc -g -fsanitize=thread
-# CC = cc -g
+# CC = cc -g -fsanitize=thread
+CC = cc -g
 CFLAGS = -Wall -Wextra -Werror -pthread
 
 OBJ_DIR = obj
